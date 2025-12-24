@@ -81,10 +81,10 @@ class IntentAgent:
     def run(self, query):
         try:
             formatted_messages = self.prompt_template.format_messages(query=query)
-            logger.info(f"Formatted chat agent prompt: {formatted_messages}")
+            # logger.info(f"Formatted chat agent prompt: {formatted_messages}")
 
             response = self.chain.invoke({"query": query})
-            logger.info(f"Chat agent response: {response}")
+            # logger.info(f"Chat agent response: {response}")
             
             return response
         except Exception as e:

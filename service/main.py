@@ -55,7 +55,6 @@ class MainGraph:
                 where_clause = ""
 
             query_sim_search = f"""
-                SET hnsw.ef_search = 64;
                 SELECT * ,
                     embeddings <=> '{emb_str}' as cos_sim_inv
                 FROM jpmorgan.data_2025
@@ -67,6 +66,7 @@ class MainGraph:
             try:
                 conn = Connection.connect(self.DB_URI, **self.connection_kwargs)
                 with conn.cursor() as cur:
+                    cur.execute("SET hnsw.ef_search = 64;")
                     cur.execute(query_sim_search)
                     results = cur.fetchall()
                     columns = [desc[0] for desc in cur.description]
